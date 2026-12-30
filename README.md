@@ -1,4 +1,4 @@
-# Rooftop Arcade
+# Tap Trove Games
 
 A collection of small browser games that works on phones and desktops. It is a static site: a Python script builds plain HTML, CSS and JavaScript. No database, server code or packages are needed.
 
@@ -36,7 +36,7 @@ Edit `.env`, then rebuild. All settings are optional.
 
 | Key | Default | What it does |
 |---|---|---|
-| `SITE_NAME` | Rooftop Arcade | Name shown on every page |
+| `SITE_NAME` | Tap Trove Games | Name shown on every page |
 | `SITE_URL` | empty | Full address, such as `https://example.com`. Used for canonical links and the sitemap |
 | `ALLOW_INDEX` | false | `false` asks search engines not to list the site. Set `true` at launch |
 | `GA_ID` | empty | Google Analytics Measurement ID (`G-...`) |
@@ -76,15 +76,17 @@ In `.env`, write the ID in capitals: `GAME_G2048`, `GAME_TTT`.
 ## Deploy on Cloudflare Pages (free)
 
 1. Push the code to your GitHub repository.
-2. In Cloudflare, open **Workers & Pages** > **Create application** > **Pages** > **Connect to Git**.
-3. Select the repository.
-4. Set **Build command** to `python3 src/build.py` and **Build output directory** to `site`.
-5. Add your settings under **Settings > Variables and Secrets**. `.env` is not uploaded to Git.
-6. Deploy. Every `git push` redeploys. After changing a variable, redeploy.
+2. In Cloudflare, open **Workers & Pages**, choose the legacy **Pages** option and connect the repository.
+3. Use these settings:
+   - **Framework preset:** None
+   - **Build command:** `python3 src/build.py`
+   - **Build output directory:** `site`
+4. Add environment variables such as `SITE_NAME`, `SITE_URL`, `ALLOW_INDEX` and `GA_ID` (see Settings). `.env` is not uploaded to Git.
+5. Deploy. Every `git push` redeploys. After changing a variable, redeploy.
 
 **Quick preview without Git:** build, then drag the `site` folder to https://www.cloudflare.com/drop/.
 
-**Netlify** also works with the same build command and publish folder `site`.
+**Netlify** also works: build command `python3 src/build.py`, publish folder `site`.
 
 ## Google Analytics
 1. At https://analytics.google.com, create a property and a **Web** data stream.
@@ -138,7 +140,7 @@ The values are: ID, page address, name, category, description, instructions, tip
 3. Add `GAME_MYGAME=true` to `.env.example` and rebuild.
 
 ## What to commit
-Commit everything except `.env`, `site/`, caches and zip files; `.gitignore` already excludes them.
+Commit everything except `.env`, `site/`, caches and zip files; `.gitignore` already excludes them. Never put passwords or secret keys in the repository.
 
 ```bash
 git add .
@@ -154,3 +156,6 @@ git push
 | Port 8080 in use | Change `"8080:80"` in `docker-compose.yml` |
 | Site not on Google | Set `ALLOW_INDEX=true` and `SITE_URL`, then submit `sitemap.xml` in Search Console |
 | Game missing | Check its `GAME_<ID>` setting |
+
+## License
+Released under the [MIT License](LICENSE).
